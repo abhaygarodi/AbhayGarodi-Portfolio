@@ -107,6 +107,146 @@ public class TenantConfig {
     },
   },
   {
+    slug: "ai-builds-my-website",
+    title: "AI Builds My Website",
+    subtitle: "AI Website Builder That Never Invents Facts",
+    description:
+      "A Laravel + MySQL app that turns whatever a business owner has (a name and city, social links, a Google Maps link, PDFs, photos) into a one-page website. Google Gemini researches the business, every fact must quote its source, and the app asks the owner whenever sources disagree instead of guessing.",
+    longDescription:
+      "Built an AI website builder for small businesses around one rule: never invent facts. The owner shares whatever they have, and the app reads it, searches the web and uses Google Gemini to extract a list of facts. Each fact must name its source and quote it word for word, and plain PHP code checks that the quote and any number really appear in that source before the fact is used. When several businesses share a name, sources disagree on a phone number or opening hours, or a site such as Justdial or Instagram blocks automated reading, the app asks the owner rather than guessing. The site is then generated only from confirmed facts: contact details and prices are copied straight from them, and a claim checker removes any AI-written sentence the facts don't support. The owner can edit sections, regenerate one with an instruction, undo, switch between six themes and publish a frozen snapshot to a public URL. Demonstrated end to end on two real Mumbai restaurants.",
+    period: "Dec 2026",
+    status: "Stable",
+    tags: ["Laravel", "PHP", "MySQL", "Google Gemini"],
+    techTags: [
+      "PHP 8.4",
+      "Laravel 13",
+      "MySQL 8",
+      "Google Gemini API",
+      "JSON Schema Output",
+      "Blade",
+      "Queues & Background Jobs",
+      "DuckDuckGo Search",
+      "PDF Parsing",
+      "PHPUnit",
+    ],
+    links: [
+      {
+        label: "Source Code",
+        href: "https://github.com/abhaygarodi/ai-builds-my-website",
+        icon: "code",
+      },
+      {
+        label: "Demo Video",
+        href: "https://drive.google.com/file/d/1IN2a73pHxLzIAusaCf4kbuFCC2XU0ChI/view",
+        icon: "play_circle",
+      },
+    ],
+    metrics: [
+      { label: "Stack", value: "Laravel + MySQL" },
+      { label: "AI Model", value: "Gemini" },
+      { label: "Tests", value: "36 Passing" },
+    ],
+    caseStudy: {
+      hero: "AI-Powered Project",
+      architectureDescription:
+        "The app runs as a resumable pipeline: owner input → sources → facts with verbatim evidence → verification in code → owner questions → website → publish. The language model only does the two jobs it is good at, reading messy pages and wording copy, and every point where it could make something up is checked by plain code or by the owner. Research runs on a Laravel database queue while the progress page polls, and every Gemini call is logged with its model, latency and token count.",
+      architectureFeatures: [
+        "Research Pipeline: Parses PDFs locally, transcribes photos and scanned menus with Gemini, reads links (title, meta tags, schema.org JSON-LD, tel:/mailto: links) and runs a keyless DuckDuckGo search. Blocked sites are detected and reported, and an SSRF guard fetches only public hosts.",
+        "Evidence-Backed Facts: One Gemini call with JSON-schema output turns numbered sources into facts. Each fact cites its source and a verbatim quote, and a verifier checks phones, emails, prices, hours and text against that source in code. Rejected facts are kept and shown with the reason.",
+        "Site Generator & Editor: Contact details, prices and photos are built from facts with no AI. Gemini writes only the headline, about text and highlights, and a claim checker strips unsupported sentences. Owners edit, regenerate, undo, reorder sections, switch themes and publish a snapshot.",
+      ],
+      challenges: [
+        {
+          title: "Never Inventing Facts",
+          description:
+            "Language models misquote and fill gaps with plausible details. Instead of trusting the model, every extracted fact carries a verbatim quote, and a verifier written in plain PHP checks it against the cited source: phone numbers by their digits, prices by amount and item name, hours by their times, and text by the quote itself. Anything unsupported is rejected and shown to the owner on a “What we know” page with the reason. Live testing also caught a bug in the checker itself (comparison text was cut to 250 characters), which is now covered by a test.",
+          code: `// FactVerifier: the "never invent facts" gate.
+// Returns null when the cited source really contains the fact,
+// or a human-readable rejection reason.
+public function verify(string $key, string $value, string $evidence,
+                       string $sourceText, ?array $meta = null): ?string
+{
+    if (trim($sourceText) === '') {
+        return 'Source has no text to check against.';
+    }
+
+    return match ($key) {
+        'phone', 'whatsapp' => $this->verifyPhone($value, $sourceText),
+        'email' => str_contains(Str::lower($sourceText), Str::lower(trim($value)))
+            ? null : 'Email address not found in the source.',
+        'website', 'social_link' => $this->verifyUrl($value, $sourceText),
+        'founded_year' => $this->verifyNumbers($value, $sourceText)
+            ?? $this->verifyEvidence($value, $evidence, $sourceText),
+        'price_item' => $this->verifyPrice($value, (string) ($meta['price'] ?? ''), $sourceText),
+        'hours' => $this->verifyHours($evidence, $sourceText),
+        default => $this->verifyEvidence($value, $evidence, $sourceText),
+    };
+}`,
+        },
+        {
+          title: "Several Businesses With the Same Name",
+          description:
+            "A search for “Gajalee, Mumbai” returns four different outlets. Gemini groups the search results into distinct businesses, but the app picks one automatically only when the owner's own material points to exactly one of them. On top of the model's judgement, code checks whether an owner link or phone number literally appears in a business's results. Otherwise the owner chooses, or says “none of these” and the site is built only from their own material.",
+          code: `// EntityResolver: don't rely on the model alone. If an owner link or
+// phone number literally appears in a business's results, it matches.
+foreach ($businesses as &$business) {
+    foreach ($business['result_ids'] as $id) {
+        $result = $byId[$id] ?? null;
+        if ($result === null) {
+            continue;
+        }
+        $url = $this->normalizer->url((string) $result->url);
+        $digits = preg_replace('/\\D+/', '', (string) ($result->meta['snippet'] ?? '').' '.$result->title) ?? '';
+        $urlHit = collect($ownerUrls)->contains(fn (string $u) => $u !== ''
+            && (str_starts_with($url, $u) || str_starts_with($u, $url)));
+        $phoneHit = collect($ownerPhones)->contains(fn (string $p) => strlen($p) >= 8
+            && str_contains($digits, $p));
+        if ($urlHit || $phoneHit) {
+            $business['matches_owner'] = true;
+            $business['match_reason'] = $urlHit
+                ? 'Same link as one you provided'
+                : 'Same phone number as your material';
+        }
+    }
+}`,
+        },
+        {
+          title: "Stopping the AI From Overselling",
+          description:
+            "Even with only confirmed facts in the prompt, a model likes to write “award-winning” or “serving for 20 years”. A claim checker splits AI-written copy into sentences and drops any that mention a number, email or marketing claim (best, famous, authentic, fresh…) that isn't in the facts, or whose meaningful words are mostly unsupported. Removed sentences are shown to the owner in the editor. A plain, true site beats a lively, false one.",
+          code: `// ClaimChecker: second line of defence after the prompt.
+private const GUARDED_WORDS = ['best', 'award-winning', 'famous', 'authentic',
+    'trusted', 'fresh', 'years', 'generations', /* ... */];
+
+public function clean(string $text, string $factsCorpus, float $minSupport = 0.5): array
+{
+    $kept = [];
+    $removed = [];
+    foreach ($this->sentences($text) as $sentence) {
+        if ($this->problem($sentence, $factsCorpus, $minSupport) === null) {
+            $kept[] = $sentence;
+        } else {
+            $removed[] = $sentence; // shown to the owner in the editor
+        }
+    }
+
+    return ['text' => trim(implode(' ', $kept)), 'removed' => $removed];
+}`,
+        },
+        {
+          title: "Sources That Disagree or Block Reading",
+          description:
+            "Values are normalised first (+91 98200 12345 and 098200-12345 are the same number), so only real differences become questions. Each option lists where it came from, with the owner's own material marked as recommended, and phones and emails allow several answers. A separate AI pass catches free-text contradictions, such as “Vegetarian only” on Zomato against “serves both veg and non veg” on another site. Sites that block automated reading, such as Justdial and Instagram, are reported, and the owner can paste the useful parts.",
+        },
+      ],
+      results: [
+        { label: "Tests Passing", value: "36" },
+        { label: "Edge Cases Handled", value: "10" },
+        { label: "Site Themes", value: "6" },
+      ],
+    },
+  },
+  {
     slug: "shanmukha-app",
     title: "Shanmukha App & Portal",
     subtitle: "Enterprise & Field-Force Operations",

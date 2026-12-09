@@ -93,7 +93,7 @@ const techCategories = [
   {
     title: "Web & Backend Technologies",
     icon: "layers",
-    items: ["React.js", "Spring Boot", "FastAPI", "React Native", "Servlets", "JSP", "JSTL", "HTML5", "CSS3", "AJAX", "JSON", "XML", "Bootstrap", "jQuery", ".Net MVC"]
+    items: ["React.js", "Spring Boot", "FastAPI", "Laravel", "React Native", "Servlets", "JSP", "JSTL", "HTML5", "CSS3", "AJAX", "JSON", "XML", "Bootstrap", "jQuery", ".Net MVC"]
   },
   {
     title: "Databases, Infra & Tools",

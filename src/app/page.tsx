@@ -600,7 +600,7 @@ async function initializeCluster() {
               </div>
               <div className="flex flex-col sm:flex-row gap-2">
                 <span className="font-code-sm text-[13px] text-secondary dark:text-secondary-fixed-dim font-semibold min-w-[200px]">Backend & Frameworks:</span>
-                <span className="font-body-md text-[14px] text-on-surface-variant dark:text-[#9a9d9e]">Spring Boot, FastAPI, Microservices, RESTful APIs, Hibernate/JPA, JDBC, Spring Security, JWT</span>
+                <span className="font-body-md text-[14px] text-on-surface-variant dark:text-[#9a9d9e]">Spring Boot, FastAPI, Laravel, Microservices, RESTful APIs, Hibernate/JPA, JDBC, Spring Security, JWT</span>
               </div>
               <div className="flex flex-col sm:flex-row gap-2">
                 <span className="font-code-sm text-[13px] text-secondary dark:text-secondary-fixed-dim font-semibold min-w-[200px]">Databases & DevOps:</span>

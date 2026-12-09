@@ -107,6 +107,18 @@ export default function ProjectCaseStudy({
                     <span key={tag} className="tech-tag">{tag}</span>
                   ))}
                 </div>
+                {project.links.some((link) => link.href !== "#") && (
+                  <div className="flex flex-wrap gap-4 mt-8">
+                    {project.links
+                      .filter((link) => link.href !== "#")
+                      .map((link) => (
+                        <a key={link.label} href={link.href} className="btn-secondary inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">
+                          {link.icon && <span className="material-symbols-outlined text-[18px] text-secondary dark:text-secondary-fixed-dim">{link.icon}</span>}
+                          {link.label}
+                        </a>
+                      ))}
+                  </div>
+                )}
               </div>
               <div className="lg:col-span-4 glass-card p-6 h-fit">
                 <h3 className="font-label-caps text-label-caps text-primary dark:text-primary-fixed mb-4 pb-2 border-b border-outline-variant/30 dark:border-[#2a2d2e]/30 tracking-widest text-[10px]">
