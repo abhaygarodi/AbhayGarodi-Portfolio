@@ -3,42 +3,25 @@
 import { useEffect, useState } from "react";
 
 export default function ScrollToTop() {
-  const [isVisible, setIsVisible] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.scrollY > 400) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
-    window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
+    const onScroll = () => setVisible(window.scrollY > 600);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
 
   return (
     <button
-      onClick={scrollToTop}
-      className={`fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-primary dark:bg-primary-fixed text-on-primary dark:text-primary-container shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center ${
-        isVisible
-          ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-4 pointer-events-none"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      className={`fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full border border-line bg-panel text-ink-muted shadow-sm hover:text-ink hover:border-line-strong transition-all duration-200 flex items-center justify-center ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2 pointer-events-none"
       }`}
-      aria-label="Scroll to top"
-      id="scroll-to-top"
+      aria-label="Back to top"
+      tabIndex={visible ? 0 : -1}
     >
-      <span className="material-symbols-outlined text-[20px]">
-        keyboard_arrow_up
-      </span>
+      <span aria-hidden="true" className="icon text-[20px]">arrow_upward</span>
     </button>
   );
 }

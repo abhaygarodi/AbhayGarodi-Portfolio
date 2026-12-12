@@ -4,7 +4,7 @@ export interface Project {
   subtitle?: string;
   description: string;
   longDescription?: string;
-  status: "Live" | "Stable" | "Archived";
+  status: "Live" | "In Development" | "Stable" | "Archived";
   tags: string[];
   period?: string;
   links: {
@@ -37,25 +37,25 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "impactsuite-ai",
-    title: "ImpactSuite AI Platform",
-    subtitle: "Under Development",
+    title: "ImpactSuite AI",
+    subtitle: "Multi-tenant SaaS Platform · Ravulapati TecHub",
     description:
-      "A monorepo-based enterprise platform combining Spring Boot services, Python/FastAPI AI capabilities, and Next.js portals for field-force automation, analytics, and enterprise workflows. Worked on authentication, tenant/business logic, API integrations, debugging, and performance optimization.",
+      "A multi-tenant SaaS platform for field-force automation and analytics, built as a monorepo of Spring Boot microservices, Python/FastAPI AI services and Next.js user portals. I work on secure authentication, multi-tenant business logic and API integrations across distributed backend services.",
     longDescription:
-      "Contributed to ImpactSuite AI, a multi-service platform for field-force automation, analytics, and enterprise workflows. Developed UI components and user flows for mobile and enterprise applications using React Native. Built and maintained backend services using Java, Spring Boot, Python, and FastAPI for authentication, business logic, REST APIs, and integrations. Resolved bugs, improved application performance, and optimized workflows to increase reliability, maintainability, and operational efficiency.",
+      "ImpactSuite AI is Ravulapati TecHub's own multi-tenant SaaS product for field-force automation and analytics. I contribute to the monorepo platform that combines Spring Boot microservices, Python/FastAPI AI services and Next.js user portals. I implemented secure authentication, multi-tenant business logic and API integrations across the distributed backend services, and strengthened the backend infrastructure and data pipelines behind the admin, tenant and analytics experiences through performance tuning.",
     period: "Mar 2026 – Present",
-    status: "Live",
-    tags: ["Java", "Spring Boot", "Python", "FastAPI", "React Native", "Next.js"],
+    status: "In Development",
+    tags: ["Java", "Spring Boot", "Microservices", "Python", "FastAPI", "Next.js"],
     techTags: [
       "Java",
       "Spring Boot",
+      "Microservices",
       "Python",
       "FastAPI",
       "Next.js",
       "REST APIs",
       "PostgreSQL",
       "JWT",
-      "Git",
       "Docker",
       "Kubernetes",
     ],
@@ -67,9 +67,8 @@ export const projects: Project[] = [
       },
     ],
     metrics: [
-      { label: "Type", value: "Enterprise" },
+      { label: "Type", value: "Multi-tenant SaaS" },
       { label: "Architecture", value: "Monorepo" },
-      { label: "Status", value: "In Development" },
     ],
     caseStudy: {
       hero: "Featured Project",
@@ -249,23 +248,25 @@ public function clean(string $text, string $factsCorpus, float $minSupport = 0.5
   {
     slug: "shanmukha-app",
     title: "Shanmukha App & Portal",
-    subtitle: "Enterprise & Field-Force Operations",
+    subtitle: "Field-Force Operations · Client: Shanmukha Agritec",
     description:
-      "A mobile application and portal for enterprise and field-force operations. Built role-based user workflows, business modules, and responsive UI components across mobile and web interfaces. Integrated API-driven features for data handling, authentication, reporting, and user interaction.",
+      "A mobile app and web portal for Shanmukha Agritec's enterprise and field-force operations. I engineered the Spring Boot microservices and REST APIs behind it, with role-based access control securing the React Native and Next.js clients.",
     longDescription:
-      "Contributed to the development of the Shanmukha mobile application and portal for enterprise and field-force operations. Built and improved role-based user workflows, business modules, and responsive UI components across mobile and web interfaces. Integrated API-driven features for data handling, authentication, reporting, and user interaction in a scalable application environment. Focused on delivering consistent user experience, maintainable code, and reliable functionality across the application ecosystem.",
-    period: "May 2026 – Present",
+      "I lead the backend of the Shanmukha App & Portal, built for the client Shanmukha Agritec. I engineered microservices and RESTful APIs in Spring Boot for core business logic, user management and enterprise data flows, and implemented role-based access control (RBAC) and authentication securing the mobile (React Native) and web (Next.js) clients. I optimized Hibernate/JPA persistence and the PostgreSQL/MySQL schemas, reducing query response times for field-force operations, and streamlined end-to-end API integration with the cross-platform frontends for real-time data sync and enterprise reporting.",
+    period: "Mar 2026 – Present",
     status: "Live",
-    tags: ["React Native", "Next.js", "FastAPI", "Mobile", "Web"],
+    tags: ["Java", "Spring Boot", "PostgreSQL", "React Native", "Next.js", "RBAC"],
     techTags: [
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+      "Hibernate/JPA",
+      "PostgreSQL",
+      "MySQL",
       "React Native",
       "Next.js",
-      "FastAPI",
       "REST APIs",
-      "UI/UX",
-      "Mobile Development",
-      "Web Development",
-      "Authentication",
+      "RBAC",
     ],
     links: [
       {
@@ -276,32 +277,32 @@ public function clean(string $text, string $factsCorpus, float $minSupport = 0.5
     ],
     metrics: [
       { label: "Platform", value: "Mobile + Web" },
-      { label: "Type", value: "Enterprise" },
-      { label: "Status", value: "In Development" },
+      { label: "Client", value: "Shanmukha Agritec" },
+      { label: "Access", value: "RBAC" },
     ],
   },
   {
     slug: "micro-donation-platform",
     title: "Micro-Donation Platform",
-    subtitle: "School Fees & Medical Bills",
+    subtitle: "School Fees & Medical Bills · C-DAC Hyderabad",
     description:
-      "A secure micro-donation platform enabling transparent contributions toward verified school fees and medical bills. Features role-based auth with JWT, RESTful microservices, and a responsive React dashboard for tracking donations and impact.",
+      "A secure microservices-based platform enabling transparent funding for verified school fees and medical bills, with JWT authentication and RBAC through Spring Security, and React.js dashboards for real-time donation and impact tracking.",
     longDescription:
-      "Developed a secure micro-donation platform enabling transparent contributions toward verified school fees and medical bills. Implemented role-based authentication and authorization using Spring Security with JWT for donors and administrators. Designed RESTful backend services using Spring Boot and Hibernate/JPA to manage users, campaigns, and transactions. Built a responsive React frontend with routing and dashboard visualizations to track donations and impact.",
-    period: "Nov 2025 – Jan 2026",
+      "Built at C-DAC Hyderabad: a secure, microservices-based platform that enables transparent funding for verified school fees and medical bills. I implemented JWT authentication and role-based access control with Spring Security, built Hibernate/JPA REST services for campaigns and transactions, and created a responsive React.js frontend with Chart.js and Recharts dashboards for real-time donation and impact tracking.",
+    period: "Jan 2026 – Feb 2026",
     status: "Live",
-    tags: ["React.js", "Spring Boot", "Microservices", "MySQL"],
+    tags: ["Spring Boot", "Microservices", "Spring Security", "React.js", "MySQL"],
     techTags: [
-      "React.js",
-      "Bootstrap",
-      "Axios",
-      "React Router",
       "Spring Boot",
       "Spring Security",
+      "JWT",
       "Hibernate/JPA",
       "Microservices",
       "MySQL",
-      "JWT",
+      "React.js",
+      "Bootstrap",
+      "Chart.js",
+      "Recharts",
     ],
     links: [
       {
@@ -311,7 +312,7 @@ public function clean(string $text, string $factsCorpus, float $minSupport = 0.5
       },
       {
         label: "Live Demo",
-        href: "#",
+        href: "https://micro-lift.vercel.app/",
         icon: "open_in_new",
       },
     ],

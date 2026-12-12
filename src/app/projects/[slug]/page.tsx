@@ -1,217 +1,229 @@
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { projects } from "@/lib/projects";
+import { notFound } from "next/navigation";
 import AnimatedSection from "@/components/AnimatedSection";
+import SocialIcon from "@/components/SocialIcon";
+import Split3D from "@/components/Split3D";
+import { StatusBadge } from "@/components/ui";
+import { projects, type Project } from "@/lib/projects";
+import { pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
-  return projects.map((project) => ({
-    slug: project.slug,
-  }));
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
-export default function ProjectCaseStudy({
-  params,
-}: {
-  params: { slug: string };
-}) {
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const project = projects.find((p) => p.slug === params.slug);
+  if (!project) return {};
+  return pageMeta({
+    title: `${project.title} — Abhay Garodi`,
+    description: project.description,
+    path: `/projects/${project.slug}`,
+  });
+}
 
-  if (!project) {
-    notFound();
-  }
+function ProjectLinks({ links }: { links: Project["links"] }) {
+  const real = links.filter((l) => l.href && l.href !== "#");
+  if (real.length === 0) return null;
+  return (
+    <div className="mt-8 flex flex-wrap gap-3">
+      {real.map((link, i) => {
+        const isGitHub = link.href.includes("github.com");
+        return (
+          <a
+            key={link.label}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={i === 0 ? "btn-primary" : "btn-secondary"}
+          >
+            {isGitHub ? (
+              <SocialIcon name="github" />
+            ) : (
+              <span aria-hidden="true" className="icon text-[18px]">{link.icon ?? "open_in_new"}</span>
+            )}
+            {link.label}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
 
-  // Show a simplified view if no case study exists
-  if (!project.caseStudy) {
-    return (
-      <div className="min-h-screen flex flex-col pt-20 relative overflow-hidden">
-        {/* Background blobs */}
-        <div className="gradient-mesh">
-          <div className="blob"></div>
-          <div className="blob"></div>
-        </div>
+function SubHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
+  return (
+    <div className="mb-6">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 className="section-title">
+        <Split3D text={title} />
+      </h2>
+    </div>
+  );
+}
 
-        <main className="flex-1 w-full max-w-container-max mx-auto px-5 md:px-8 py-16 md:py-24 relative z-10">
-          <AnimatedSection>
-            <Link href="/projects" className="inline-flex items-center gap-2 font-code-sm text-[13px] text-on-surface-variant dark:text-[#7a7d7e] hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors mb-8 group">
-              <span className="material-symbols-outlined text-[16px] transition-transform group-hover:-translate-x-1">arrow_back</span>
-              Back to Projects
-            </Link>
-          </AnimatedSection>
+export default function ProjectCaseStudy({ params }: { params: { slug: string } }) {
+  const index = projects.findIndex((p) => p.slug === params.slug);
+  if (index === -1) notFound();
 
-          <div className="glass-card p-6 md:p-10">
-            <AnimatedSection delay={100}>
-              <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary dark:text-primary-fixed mb-6">{project.title}</h1>
-            </AnimatedSection>
-
-            <AnimatedSection delay={200}>
-              <p className="font-body-lg text-body-lg text-on-surface-variant dark:text-[#9a9d9e] max-w-3xl mb-8 leading-relaxed">{project.description}</p>
-            </AnimatedSection>
-
-            <AnimatedSection delay={300}>
-              <div className="flex flex-wrap gap-2 mb-8">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="tech-tag">{tag}</span>
-                ))}
-              </div>
-            </AnimatedSection>
-
-            <AnimatedSection delay={400}>
-              <div className="flex flex-wrap gap-4">
-                {project.links.map((link) => (
-                  <a key={link.label} href={link.href} className="btn-secondary inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">
-                    {link.icon && <span className="material-symbols-outlined text-[18px] text-secondary dark:text-secondary-fixed-dim">{link.icon}</span>}
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </AnimatedSection>
-          </div>
-        </main>
-      </div>
-    );
-  }
-
+  const project = projects[index];
+  const next = projects[(index + 1) % projects.length];
   const { caseStudy } = project;
+  const tags = project.techTags ?? project.tags;
 
   return (
-    <div className="min-h-screen flex flex-col pt-20 relative overflow-hidden">
-      {/* Background blobs */}
-      <div className="gradient-mesh">
-        <div className="blob"></div>
-        <div className="blob"></div>
-      </div>
+    <article className="page pt-10 pb-20 sm:pt-12 lg:pt-16">
+      <Link
+        href="/projects"
+        className="group inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink transition-colors"
+      >
+        <span aria-hidden="true" className="icon text-[18px] transition-transform group-hover:-translate-x-0.5">
+          arrow_back
+        </span>
+        All projects
+      </Link>
 
-      <main className="flex-1 w-full max-w-container-max mx-auto px-5 md:px-8 py-16 md:py-24 relative z-10">
-        {/* Back Link */}
-        <AnimatedSection>
-          <Link href="/projects" className="inline-flex items-center gap-2 font-code-sm text-[13px] text-on-surface-variant dark:text-[#7a7d7e] hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors mb-8 group">
-            <span className="material-symbols-outlined text-[16px] transition-transform group-hover:-translate-x-1">arrow_back</span>
-            Back to Projects
-          </Link>
-        </AnimatedSection>
-
-        {/* Hero Section */}
-        <AnimatedSection delay={100}>
-          <section className="mb-20">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-secondary/5 dark:bg-secondary/10 border border-secondary/20 rounded-full mb-6">
-              <span className="w-2 h-2 rounded-full bg-secondary animate-pulse-glow"></span>
-              <span className="font-label-caps text-label-caps text-secondary dark:text-secondary-fixed-dim tracking-widest uppercase">{caseStudy.hero}</span>
+      {/* Header */}
+      <AnimatedSection>
+        <header className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-12">
+          <div>
+            <p className="eyebrow">{caseStudy?.hero ?? "Project"}</p>
+            <h1 className="text-3d-sm mt-3 text-4xl sm:text-5xl font-extrabold tracking-[-0.035em] text-ink">
+              <Split3D text={project.title} />
+            </h1>
+            {project.subtitle && <p className="mt-3 text-lg text-ink-subtle">{project.subtitle}</p>}
+            <p className="mt-6 text-[17px] leading-relaxed text-ink-muted max-w-3xl">
+              {project.longDescription ?? project.description}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-1.5">
+              {tags.map((tag) => (
+                <span key={tag} className="chip">
+                  {tag}
+                </span>
+              ))}
             </div>
-            <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary dark:text-primary-fixed mb-8 leading-tight">{project.title}</h1>
+            <ProjectLinks links={project.links} />
+          </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              <div className="lg:col-span-8 font-body-lg text-body-lg text-on-surface-variant dark:text-[#9a9d9e]">
-                <p className="mb-6 leading-relaxed">{project.longDescription}</p>
-                <div className="flex flex-wrap gap-2 mt-6">
-                  {project.techTags?.map((tag) => (
-                    <span key={tag} className="tech-tag">{tag}</span>
-                  ))}
+          <div className="plate h-fit">
+            <aside data-tilt="5" className="tilt card">
+              <h2 className="px-5 pt-4 pb-3 text-sm font-medium text-ink border-b border-line">At a glance</h2>
+              <dl className="divide-y divide-line text-sm">
+                <div className="flex items-center justify-between gap-4 px-5 py-3">
+                  <dt className="text-ink-subtle">Status</dt>
+                  <dd>
+                    <StatusBadge status={project.status} />
+                  </dd>
                 </div>
-                {project.links.some((link) => link.href !== "#") && (
-                  <div className="flex flex-wrap gap-4 mt-8">
-                    {project.links
-                      .filter((link) => link.href !== "#")
-                      .map((link) => (
-                        <a key={link.label} href={link.href} className="btn-secondary inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">
-                          {link.icon && <span className="material-symbols-outlined text-[18px] text-secondary dark:text-secondary-fixed-dim">{link.icon}</span>}
-                          {link.label}
-                        </a>
-                      ))}
+                {project.period && (
+                  <div className="flex items-center justify-between gap-4 px-5 py-3">
+                    <dt className="text-ink-subtle">Timeline</dt>
+                    <dd className="font-medium text-ink text-right">{project.period}</dd>
                   </div>
                 )}
-              </div>
-              <div className="lg:col-span-4 glass-card p-6 h-fit">
-                <h3 className="font-label-caps text-label-caps text-primary dark:text-primary-fixed mb-4 pb-2 border-b border-outline-variant/30 dark:border-[#2a2d2e]/30 tracking-widest text-[10px]">
-                  PROJECT METRICS
-                </h3>
-                <ul className="space-y-4">
-                  {project.metrics?.map((metric) => (
-                    <li key={metric.label} className="flex justify-between items-center gap-4">
-                      <span className="font-body-md text-[14px] text-on-surface-variant dark:text-[#9a9d9e]">{metric.label}</span>
-                      <strong className="font-headline-sm text-[16px] text-primary dark:text-primary-fixed whitespace-nowrap">{metric.value}</strong>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
-        </AnimatedSection>
-
-        {/* Architecture Section */}
-        <AnimatedSection>
-          <section className="mb-20">
-            <h2 className="font-headline-md text-headline-md text-primary dark:text-primary-fixed mb-8 pb-4 border-b border-outline-variant/30 dark:border-[#2a2d2e]/30 flex items-center gap-3">
-              <span className="material-symbols-outlined text-secondary dark:text-secondary-fixed-dim">architecture</span>
-              System Architecture
-            </h2>
-            <div className="space-y-6 font-body-md text-body-md text-on-surface-variant dark:text-[#9a9d9e]">
-              <p className="leading-relaxed">{caseStudy.architectureDescription}</p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-                {caseStudy.architectureFeatures.map((feature, i) => (
-                  <AnimatedSection key={i} delay={i * 100} animation="scale-in">
-                    <div className="glass-card p-5 h-full">
-                      <div className="w-8 h-8 rounded-lg bg-secondary/10 dark:bg-secondary/15 flex items-center justify-center mb-3">
-                        <span className="font-headline-sm text-[14px] font-bold text-secondary dark:text-secondary-fixed-dim">{String(i + 1).padStart(2, "0")}</span>
-                      </div>
-                      <p className="text-[14px] leading-relaxed">{feature}</p>
-                    </div>
-                  </AnimatedSection>
+                {project.metrics?.map((m) => (
+                  <div key={m.label} className="flex items-center justify-between gap-4 px-5 py-3">
+                    <dt className="text-ink-subtle">{m.label}</dt>
+                    <dd className="font-medium text-ink text-right">{m.value}</dd>
+                  </div>
                 ))}
-              </div>
-            </div>
-          </section>
-        </AnimatedSection>
+              </dl>
+            </aside>
+          </div>
+        </header>
+      </AnimatedSection>
 
-        {/* Engineering Challenges */}
-        <AnimatedSection>
-          <section className="mb-20">
-            <h2 className="font-headline-md text-headline-md text-primary dark:text-primary-fixed mb-8 pb-4 border-b border-outline-variant/30 dark:border-[#2a2d2e]/30 flex items-center gap-3">
-              <span className="material-symbols-outlined text-secondary dark:text-secondary-fixed-dim">security</span>
-              Engineering Challenges
-            </h2>
-            <div className="space-y-8">
-              {caseStudy.challenges.map((challenge, i) => (
-                <AnimatedSection key={i} delay={i * 150}>
-                  <div className="glass-card p-6 md:p-8">
-                    <h3 className="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed mb-4 flex items-center gap-2">
-                      <span className="w-8 h-8 rounded-lg bg-secondary/10 dark:bg-secondary/15 flex items-center justify-center flex-shrink-0">
-                        <span className="material-symbols-outlined text-[18px] text-secondary dark:text-secondary-fixed-dim">bolt</span>
-                      </span>
-                      {challenge.title}
-                    </h3>
-                    <p className="font-body-md text-body-md text-on-surface-variant dark:text-[#9a9d9e] mb-6 leading-relaxed">{challenge.description}</p>
-                    {challenge.code && (
-                      <div className="code-block rounded-xl">
-                        <pre className="overflow-x-auto"><code>{challenge.code}</code></pre>
-                      </div>
-                    )}
+      {caseStudy && (
+        <>
+          {/* Architecture */}
+          <section className="mt-16 lg:mt-20 pt-12 border-t border-line">
+            <AnimatedSection>
+              <SubHeading eyebrow="Architecture" title="How it works" />
+              <p className="text-[16px] leading-relaxed text-ink-muted max-w-3xl">{caseStudy.architectureDescription}</p>
+              <ol className="mt-8 grid gap-4 md:grid-cols-3">
+                {caseStudy.architectureFeatures.map((feature, i) => {
+                  // Features are written as "Title: description"
+                  const [head, ...body] = feature.split(": ");
+                  const hasHead = body.length > 0 && head.length < 60;
+                  return (
+                    <li key={i} data-tilt="7" className="tilt card p-5">
+                      <span className="lift text-3d-gold nums inline-block font-display text-2xl font-extrabold">{String(i + 1).padStart(2, "0")}</span>
+                      {hasHead ? (
+                        <>
+                          <h3 className="mt-2 text-[15px] font-semibold text-ink">{head}</h3>
+                          <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{body.join(": ")}</p>
+                        </>
+                      ) : (
+                        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{feature}</p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </AnimatedSection>
+          </section>
+
+          {/* Challenges */}
+          <section className="mt-16 lg:mt-20 pt-12 border-t border-line">
+            <AnimatedSection>
+              <SubHeading eyebrow="Engineering" title="Challenges and solutions" />
+            </AnimatedSection>
+            <div className="flex flex-col gap-12">
+              {caseStudy.challenges.map((c, i) => (
+                <AnimatedSection key={c.title}>
+                  <div className="grid gap-4 lg:grid-cols-[48px_minmax(0,1fr)]">
+                    <span className="text-3d-gold nums font-display text-lg font-extrabold lg:pt-0.5">{String(i + 1).padStart(2, "0")}</span>
+                    <div className="min-w-0">
+                      <h3 className="text-xl font-semibold text-ink">{c.title}</h3>
+                      <p className="mt-3 text-[16px] leading-relaxed text-ink-muted max-w-3xl">{c.description}</p>
+                      {c.code && (
+                        <pre className="code-block mt-5">
+                          <code>{c.code}</code>
+                        </pre>
+                      )}
+                    </div>
                   </div>
                 </AnimatedSection>
               ))}
             </div>
           </section>
-        </AnimatedSection>
 
-        {/* Results */}
-        <AnimatedSection>
-          <section className="mb-12">
-            <h2 className="font-headline-md text-headline-md text-primary dark:text-primary-fixed mb-8 pb-4 border-b border-outline-variant/30 dark:border-[#2a2d2e]/30 flex items-center gap-3">
-              <span className="material-symbols-outlined text-secondary dark:text-secondary-fixed-dim">trending_up</span>
-              Results
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {caseStudy.results.map((result, i) => (
-                <AnimatedSection key={result.label} delay={i * 100} animation="scale-in">
-                  <div className="glass-card p-6 text-center">
-                    <div className="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-[48px] text-primary dark:text-primary-fixed mb-2">{result.value}</div>
-                    <div className="font-label-caps text-label-caps text-on-surface-variant dark:text-[#7a7d7e] tracking-widest text-[10px]">{result.label}</div>
+          {/* Results */}
+          <section className="mt-16 lg:mt-20 pt-12 border-t border-line">
+            <AnimatedSection>
+              <SubHeading eyebrow="Outcome" title="Results" />
+              <dl className="grid gap-4 sm:grid-cols-3">
+                {caseStudy.results.map((r) => (
+                  <div key={r.label} data-tilt="8" className="tilt card px-6 py-6">
+                    <dt className="lift-sm text-sm text-ink-subtle">{r.label}</dt>
+                    <dd className="lift mt-1">
+                      <span className="text-3d-gold nums inline-block text-3xl font-extrabold tracking-tight">{r.value}</span>
+                    </dd>
                   </div>
-                </AnimatedSection>
-              ))}
-            </div>
+                ))}
+              </dl>
+            </AnimatedSection>
           </section>
-        </AnimatedSection>
-      </main>
-    </div>
+        </>
+      )}
+
+      {/* Next project */}
+      <nav className="mt-16 lg:mt-20 pt-8 border-t border-line" aria-label="More projects">
+        <Link
+          href={`/projects/${next.slug}`}
+          data-tilt="3"
+          className="tilt card-link group flex items-center justify-between gap-6 p-6"
+        >
+          <div className="min-w-0">
+            <p className="text-sm text-ink-subtle">Next project</p>
+            <p className="mt-1 text-lg font-semibold text-ink group-hover:text-accent transition-colors truncate">
+              {next.title}
+            </p>
+          </div>
+          <span aria-hidden="true" className="icon text-[22px] text-ink-muted transition-transform group-hover:translate-x-1">
+            arrow_forward
+          </span>
+        </Link>
+      </nav>
+    </article>
   );
 }

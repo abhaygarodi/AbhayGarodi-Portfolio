@@ -1,439 +1,431 @@
-"use client";
-
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import AnimatedSection from "@/components/AnimatedSection";
+import SocialIcon from "@/components/SocialIcon";
+import Split3D from "@/components/Split3D";
+import { Section, SectionHeading } from "@/components/ui";
+import { pageMeta } from "@/lib/seo";
+import { site, socials } from "@/lib/site";
 
-const timeline = [
+export const metadata: Metadata = pageMeta({
+  title: "About — Abhay Garodi",
+  description:
+    "Experience, education, skills, certifications and achievements of Abhay Garodi, Software Engineer at Ravulapati TecHub.",
+  path: "/about",
+});
+
+/* ── Content ── */
+
+const experience = [
   {
     period: "Mar 2026 – Present",
-    title: "Junior Software Developer",
-    org: "Ravulapati TecHub Pvt. Ltd., Hyderabad — Building ImpactSuite.AI",
-    description: "Developed UI components and user flows for mobile and enterprise applications using React Native and modern frontend practices. Contributed to ImpactSuite AI, a multi-service platform for field-force automation, analytics, and enterprise workflows. Built and maintained backend services using Java, Spring Boot, Python, and FastAPI for authentication, business logic, REST APIs, and integrations. Resolved bugs, improved application performance, and optimized workflows to increase reliability, maintainability, and operational efficiency.",
-    active: true,
-    type: "Work"
-  },
-  {
-    period: "May 2026 – Present",
-    title: "Shanmukha App & Portal",
-    org: "Enterprise & Field-Force Operations",
-    description: "Contributed to the development of the Shanmukha mobile application and portal for enterprise and field-force operations. Built and improved role-based user workflows, business modules, and responsive UI components across mobile and web interfaces. Integrated API-driven features for data handling, authentication, reporting, and user interaction in a scalable application environment.",
-    active: true,
-    type: "Project"
-  },
-  {
-    period: "Sep 2025 – Feb 2026",
-    title: "PG-Diploma in Advanced Computing (DAC)",
-    org: "Center for Development in Advanced Computing (CDAC), Hyderabad",
-    description: "Post Graduate Diploma focusing on advanced software development, enterprise frameworks, and architecture. Secured 65/100.",
-    active: false,
-    type: "Education"
-  },
-  {
-    period: "Mar 2026 – May 2026",
-    title: "AI Document Chat App",
-    org: "PDF Q&A with Source Citations",
-    description: "Built a full-stack AI-powered document chat application using FastAPI with LangChain for document processing, chunking, and RAG. Each response is grounded in the actual document content, providing page-level citations and verbatim quotes. The Next.js frontend provides a real-time chat interface with document upload and conversation history.",
-    active: false,
-    type: "Project"
-  },
-  {
-    period: "Nov 2025 – Jan 2026",
-    title: "Micro-Donation Platform",
-    org: "School Fees & Medical Bills",
-    description: "Developed a secure micro-donation platform enabling transparent contributions toward verified school fees and medical bills. Implemented role-based authentication and authorization using Spring Security with JWT. Designed RESTful backend services using Spring Boot and Hibernate/JPA. Built a responsive React frontend with routing and dashboard visualizations.",
-    active: false,
-    type: "Project"
+    type: "Full-time",
+    title: "Junior Software Engineer",
+    org: "Ravulapati TecHub Pvt. Ltd., Hyderabad",
+    note: "Building ImpactSuite AI",
+    description:
+      "Contributing to ImpactSuite AI, a multi-tenant SaaS platform for field-force automation and analytics, integrating Spring Boot microservices. Designed scalable backend architecture, secure authentication workflows, and MySQL/PostgreSQL integrations for enterprise operations. Spearheaded the Shanmukha App & Portal, building Spring Boot REST APIs and business logic consumed by React Native and Next.js clients. Resolved complex bugs and optimized API and database performance, improving system reliability, maintainability, and efficiency.",
   },
   {
     period: "Jan 2025 – Feb 2025",
-    title: "Core Java Training & Intern",
-    org: "Friends Union For Energising Lives (FUEL), Pune",
-    description: "Completed intensive Java training: built hands-on OOP projects covering inheritance, polymorphism, and collections. Enhanced soft skills, teamwork, and discipline through LinkedIn Learning and internship-based activities.",
-    active: false,
-    type: "Internship"
+    type: "Training",
+    title: "Core Java Developer",
+    org: "Friends Union for Energising Lives (FUEL), Pune",
+    description:
+      "Completed Future Skills Core Java training under industry professionals, applying OOP, data structures, algorithms, and problem-solving.",
   },
   {
     period: "Sep 2024 – Oct 2024",
-    title: "Web Development Intern",
+    type: "Internship",
+    title: "Web Developer Intern",
     org: "Zidio Development, Bengaluru",
-    description: "Designed and shipped user-facing interfaces for collaborative web projects using HTML, CSS, and JavaScript. Strengthened front-end development skills while contributing to key projects and building a strong foundation.",
-    active: false,
-    type: "Internship"
+    description:
+      "Designed and implemented user-friendly web interfaces with HTML5, CSS3, and JavaScript, contributing to several key team projects.",
+  },
+];
+
+const education = [
+  {
+    period: "Sep 2025 – Feb 2026",
+    title: "PG-Diploma in Advanced Computing (DAC)",
+    org: "Centre for Development of Advanced Computing (C-DAC), Hyderabad",
+    score: "65%",
+    description: "Post Graduate Diploma focusing on advanced software development, enterprise frameworks, and architecture.",
   },
   {
     period: "Dec 2022 – Jun 2025",
-    title: "B.E. in Electronics and Telecommunication Engineering",
+    title: "B.E. in Electronics & Telecommunication Engineering",
     org: "SSBT's College of Engineering & Technology, Bambhori (KBC NMU, Jalgaon)",
-    description: "Focused on signal processing, digital electronics, and communication protocols. Graduated with First Class with Distinction — CGPA of 8.37/10.",
-    active: false,
-    type: "Education"
+    score: "CGPA 8.37 / 10 · First Class with Distinction",
+    description: "Focused on signal processing, digital electronics, and communication protocols.",
   },
   {
     period: "Aug 2019 – Jun 2022",
-    title: "Diploma in Computer Science Engineering",
+    title: "Diploma in Computer Engineering",
     org: "Government Polytechnic, Jalna (MSBTE, Mumbai)",
-    description: "Foundational computer engineering training covering data structures, OS, databases, and core OOP principles. First Class with Distinction — 79.26%.",
-    active: false,
-    type: "Education"
-  }
-];
-
-const languages = [
-  { name: "English", level: "Professional", icon: "translate" },
-  { name: "Hindi", level: "Native", icon: "record_voice_over" },
-  { name: "Marathi", level: "Native", icon: "record_voice_over" },
+    score: "79.26% · First Class with Distinction",
+    description: "Foundational computer engineering training covering data structures, OS, databases, and core OOP principles.",
+  },
 ];
 
 const techCategories = [
   {
-    title: "Programming Languages",
-    icon: "code",
-    items: ["Java (SE8+)", "Python", "TypeScript", "C", "C++", "C#", "PHP", "Shell Scripting"]
+    title: "Programming languages",
+    items: ["Go (Golang)", "Java", "Python", "SQL", "JavaScript", "TypeScript", "C++", "C#", "C", "PHP", "Shell scripting"],
   },
   {
-    title: "Web & Backend Technologies",
-    icon: "layers",
-    items: ["React.js", "Spring Boot", "FastAPI", "Laravel", "React Native", "Servlets", "JSP", "JSTL", "HTML5", "CSS3", "AJAX", "JSON", "XML", "Bootstrap", "jQuery", ".Net MVC"]
+    title: "Backend & SaaS",
+    items: [
+      "Spring Boot",
+      "Spring Security",
+      "Hibernate / JPA",
+      "Microservices",
+      "RESTful APIs",
+      "FastAPI",
+      "Multi-tenant SaaS",
+      "JWT / RBAC",
+      "Redis caching",
+      "JDBC",
+      "Laravel",
+      "Servlets / JSP",
+    ],
   },
   {
-    title: "Databases, Infra & Tools",
-    icon: "database",
-    items: ["MySQL", "MongoDB", "PostgreSQL", "Git", "GitHub", "CI/CD", "Maven", "Postman", "Linux", "VS Code", "Eclipse IDE", "Visual Studio", "MySQL Workbench"]
+    title: "Databases, cloud & DevOps",
+    items: [
+      "MySQL",
+      "PostgreSQL",
+      "Redis",
+      "MongoDB",
+      "AWS (EC2, S3)",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "Git",
+      "GitHub",
+      "Maven",
+      "Postman",
+      "Linux",
+    ],
   },
   {
-    title: "AI & Automation",
-    icon: "psychology",
-    items: ["Prompt Engineering", "LangChain", "n8n", "OpenAI API", "Google Gemini", "LLM Integration"]
+    title: "Core CS & practices",
+    items: [
+      "Data structures & algorithms",
+      "OOP",
+      "Design patterns",
+      "Problem solving",
+      "JUnit",
+      "Agile / Scrum",
+      "Jira",
+      "SDLC",
+      "UML",
+    ],
   },
+  { title: "Frontend & mobile", items: ["React.js", "React Native", "Next.js", "HTML5", "CSS3", "Bootstrap", "jQuery"] },
   {
-    title: "Methodologies & Testing",
-    icon: "fact_check",
-    items: ["Agile", "Scrum", "Jira", "UML", "SDLC", "OOP", "Design Patterns", "JUnit", "Selenium (Basics)"]
-  }
+    title: "AI & automation",
+    items: ["LLM integration", "OpenAI API", "Google Gemini", "LangChain", "n8n", "Prompt engineering"],
+  },
 ];
 
-interface CertificationItem {
-  title: string;
-  org: string;
-  icon: string;
-  href?: string;
-}
-
-const certifications: CertificationItem[] = [
-  {
-    title: "Introduction to Claude Cowork",
-    org: "Anthropic",
-    icon: "workspace_premium",
-    href: "/introduction-to-claude-cowork.pdf"
-  },
-  {
-    title: "Mastering Java + Spring Boot: REST APIs and Microservices",
-    org: "Udemy / ZK Tutorials",
-    icon: "workspace_premium"
-  },
-  {
-    title: "SQL (Advanced)",
-    org: "HackerRank",
-    icon: "verified"
-  },
-  {
-    title: "AWS Certified Cloud Practitioner Prep",
-    org: "LinkedIn Learning",
-    icon: "cloud"
-  },
-  {
-    title: "React.js: Using TypeScript",
-    org: "LinkedIn Learning",
-    icon: "code_blocks"
-  },
-  {
-    title: "EF SET English Certificate (B2 Upper Intermediate)",
-    org: "EF Standard English Test",
-    icon: "translate"
-  },
-  {
-    title: "Prompt Engineering for Everyone",
-    org: "Cognitive Class",
-    icon: "psychology"
-  },
-  {
-    title: "Tailwind CSS 3 Essential Training",
-    org: "LinkedIn Learning",
-    icon: "web"
-  },
-  {
-    title: "Cisco CCNA (200-301) Cert Prep",
-    org: "LinkedIn Learning",
-    icon: "settings_ethernet"
-  },
-  {
-    title: "What Is Generative AI?",
-    org: "LinkedIn Learning",
-    icon: "psychology"
-  },
-  {
-    title: "Learning Java 11",
-    org: "LinkedIn Learning",
-    icon: "coffee"
-  },
-  {
-    title: "Tata Imagination Challenge 2024 — Student Track",
-    org: "Tata Group",
-    icon: "emoji_events"
-  }
+const certifications: { title: string; org: string; href?: string }[] = [
+  { title: "Introduction to Claude Cowork", org: "Anthropic", href: "/introduction-to-claude-cowork.pdf" },
+  { title: "Claude 101", org: "Anthropic" },
+  { title: "Mastering Java + Spring Boot: REST APIs and Microservices", org: "Udemy / ZK Tutorials" },
+  { title: "SQL (Advanced)", org: "HackerRank" },
+  { title: "AWS Certified Cloud Practitioner Prep", org: "LinkedIn Learning" },
+  { title: "React.js: Using TypeScript", org: "LinkedIn Learning" },
+  { title: "EF SET English Certificate (B2 Upper Intermediate)", org: "EF Standard English Test" },
+  { title: "Prompt Engineering for Everyone", org: "Cognitive Class" },
+  { title: "Tailwind CSS 3 Essential Training", org: "LinkedIn Learning" },
+  { title: "Cisco CCNA (200-301) Cert Prep", org: "LinkedIn Learning" },
+  { title: "What Is Generative AI?", org: "LinkedIn Learning" },
+  { title: "Learning Java 11", org: "LinkedIn Learning" },
+  { title: "Tata Imagination Challenge 2024 — Student Track", org: "Tata Group" },
 ];
 
 const achievements = [
-  { title: "Inter-College Coding Marathon — 2nd Place", desc: "Won second place in an inter-college coding marathon, demonstrating competitive problem-solving skills.", icon: "emoji_events" },
+  { title: "Inter-College Coding Marathon — 2nd place", desc: "Won second place in an inter-college coding marathon.", icon: "emoji_events" },
+  { title: "Smart India Hackathon finalist", desc: "Finalist at SSBT College; contributed to an innovative full-stack solution.", icon: "military_tech" },
   { title: "Tata Imagination Challenge 2024", desc: "Participated in the Student Track organized by Tata Group.", icon: "star" },
-  { title: "Smart India Hackathon Finalist", desc: "Finalist at SSBT College; contributed to an innovative full-stack solution.", icon: "military_tech" },
-  { title: "Workshop Conductor", desc: "Conducted academic workshops on Arduino, Python, and Web Development for fellow students.", icon: "school" },
-  { title: "Active GitHub Contributor", desc: "22 repositories with consistent contributions to open-source and personal projects.", icon: "account_tree" },
-  { title: "First Class with Distinction", desc: "Earned First Class with Distinction in both B.E. and Diploma programs.", icon: "workspace_premium" }
+  { title: "Workshop conductor", desc: "Conducted academic workshops on Arduino, Python, and Web Development for fellow students.", icon: "school" },
+  { title: "Active GitHub contributor", desc: "22 repositories with consistent contributions to open-source and personal projects.", icon: "commit" },
+  { title: "First Class with Distinction", desc: "Earned in both the B.E. and Diploma programs.", icon: "workspace_premium" },
 ];
 
 const activities = [
+  "Coordinated and managed all activities of the Milestone Event 2024 during a hackathon.",
+  "Mentored junior students on Java fundamentals and project development best practices.",
   "Conducted workshops on Arduino, Python, and Web Development for college students.",
-  "Coordinated and managed all activities of the Milestone Event 2024 during a Hackathon.",
   "Completed a 5-day Soft Skills Training program by Rubicon.",
   "Actively participated in college technical fests and coding competitions.",
-  "Mentored junior students on Java fundamentals and project development best practices.",
-  "1,400+ LinkedIn followers with 500+ professional connections."
 ];
+
+const languages = [
+  { name: "English", level: "Professional" },
+  { name: "Hindi", level: "Native" },
+  { name: "Marathi", level: "Native" },
+];
+
+/* ── Page ── */
+
+function Timeline({
+  items,
+}: {
+  items: { period: string; title: string; org: string; description: string; type?: string; note?: string; score?: string }[];
+}) {
+  return (
+    <div className="flex flex-col gap-4">
+      {items.map((item, i) => (
+        <AnimatedSection key={item.title} delay={i * 60}>
+          <article
+            data-tilt="2.5"
+            className="tilt card card-sheen grid gap-2 p-6 sm:p-7 md:grid-cols-[180px_minmax(0,1fr)] md:gap-8"
+          >
+            <div className="text-sm text-ink-subtle md:pt-1">
+              <div className="nums text-[13px] font-semibold text-ink-muted">{item.period}</div>
+              {item.type && <div className="mt-1">{item.type}</div>}
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
+              <p className="mt-0.5 text-[15px] text-ink-muted">{item.org}</p>
+              {item.note && (
+                <p className="mt-3">
+                  <span className="badge-gold">
+                    <span aria-hidden="true" className="icon text-[16px]">rocket_launch</span>
+                    {item.note}
+                  </span>
+                </p>
+              )}
+              {item.score && (
+                <p className="mt-2">
+                  <span className="text-3d-gold nums inline-block font-display text-lg font-extrabold">{item.score}</span>
+                </p>
+              )}
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{item.description}</p>
+            </div>
+          </article>
+        </AnimatedSection>
+      ))}
+    </div>
+  );
+}
 
 export default function AboutPage() {
   return (
-    <div className="pt-24 md:pt-28 pb-24 max-w-container-max mx-auto px-5 md:px-8 relative overflow-hidden">
-      {/* Background blobs */}
-      <div className="gradient-mesh">
-        <div className="blob"></div>
-        <div className="blob"></div>
-      </div>
-
-      {/* Header with Photo */}
-      <AnimatedSection>
-        <section className="mb-16 md:mb-20 relative z-10">
-          <div className="glass-card p-6 md:p-8 flex flex-col md:flex-row gap-8 md:gap-12 items-center md:items-start">
-            {/* Profile Photo */}
-            <div className="flex-shrink-0">
-              <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden border-2 border-outline-variant dark:border-[#2a2d2e] shadow-xl group">
-                <Image
-                  src="/images/abhay-garodi.jpg"
-                  alt="Abhay Garodi — Software Developer"
-                  fill
-                  className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+    <>
+      {/* Intro */}
+      <section className="page pt-12 pb-16 sm:pt-16 lg:pt-24 lg:pb-20">
+        <AnimatedSection>
+          <div className="grid gap-10 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12 md:items-start">
+            <div className="plate w-40 md:w-full">
+              <div data-tilt="8" className="tilt rounded-xl">
+                <div className="relative h-48 md:h-[270px] rounded-xl overflow-hidden border border-line bg-panel-2">
+                  <Image
+                    src={site.photo}
+                    alt={`Portrait of ${site.name}`}
+                    fill
+                    sizes="(min-width: 768px) 220px, 160px"
+                    className="object-cover object-top"
+                    priority
+                  />
+                </div>
               </div>
             </div>
-            {/* Text Content */}
-            <div className="flex-1 text-center md:text-left">
-              <span className="font-label-caps text-label-caps text-secondary dark:text-secondary-fixed-dim tracking-widest">ABOUT ME</span>
-              <h1 className="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary dark:text-primary-fixed mt-2 mb-6 max-w-3xl leading-tight">
-                System Configuration<br />
-                <span className="text-gradient">& Identity Matrix</span>
+            <div>
+              <p className="eyebrow">About</p>
+              <h1 className="text-3d-sm mt-3 text-4xl sm:text-5xl font-extrabold tracking-[-0.035em] text-ink">
+                <Split3D text="Hi, I'm Abhay." />
               </h1>
-              <p className="font-body-lg text-body-lg text-on-surface-variant dark:text-[#9a9d9e] max-w-3xl">
-                Software Developer at Ravulapati TecHub, building ImpactSuite.AI. Focused on robust back-end APIs, interactive front-ends, and integrating intelligent AI workloads.
-              </p>
-              <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-secondary/5 dark:bg-secondary/10 border border-secondary/20 rounded-full">
-                  <span className="material-symbols-outlined text-[14px] text-secondary dark:text-secondary-fixed-dim">location_on</span>
-                  <span className="font-code-sm text-[11px] text-secondary dark:text-secondary-fixed-dim">Hyderabad, India</span>
-                </div>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#0A66C2]/5 dark:bg-[#0A66C2]/10 border border-[#0A66C2]/20 rounded-full">
-                  <span className="material-symbols-outlined text-[14px] text-[#0A66C2]">group</span>
-                  <span className="font-code-sm text-[11px] text-[#0A66C2]">1,400+ LinkedIn Followers</span>
-                </div>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#8B5CF6]/5 dark:bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 rounded-full">
-                  <span className="material-symbols-outlined text-[14px] text-[#8B5CF6]">account_tree</span>
-                  <span className="font-code-sm text-[11px] text-[#8B5CF6]">500+ Connections</span>
-                </div>
+              <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-ink-muted max-w-2xl">
+                <p>
+                  I&apos;m a backend-focused Software Engineer at{" "}
+                  <span className="word-3d font-semibold">Ravulapati TecHub</span> in Hyderabad, building{" "}
+                  <span className="word-3d font-semibold">ImpactSuite AI</span>, a multi-tenant SaaS platform. I
+                  design scalable backend architecture, secure authentication (JWT, RBAC) and MySQL/PostgreSQL data
+                  layers tuned for performance.
+                </p>
+                <p>
+                  I work with <span className="word-3d font-semibold">Java</span> and{" "}
+                  <span className="word-3d font-semibold">Spring Boot</span>,{" "}
+                  <span className="word-3d font-semibold">Go</span>,{" "}
+                  <span className="word-3d font-semibold">Python</span> and{" "}
+                  <span className="word-3d font-semibold">FastAPI</span>, with Redis, Docker, Kubernetes and{" "}
+                  <span className="word-3d font-semibold">AWS</span> for cloud-native delivery, and React Native and
+                  Next.js on the client side. I hold a PG-Diploma in Advanced Computing from C-DAC and a B.E. in
+                  Electronics &amp; Telecommunication.
+                </p>
+              </div>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-subtle">
+                <span className="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true" className="icon text-[18px]">location_on</span>
+                  {site.location}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <SocialIcon name="linkedin" className="w-4 h-4" />
+                  1,400+ followers · 500+ connections
+                </span>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={site.resume} download={site.resumeFileName} className="btn-primary">
+                  <span aria-hidden="true" className="icon text-[18px]">download</span>
+                  Download résumé
+                </a>
+                <Link href="/#contact" className="btn-secondary">
+                  Get in touch
+                </Link>
               </div>
             </div>
           </div>
-        </section>
-      </AnimatedSection>
+        </AnimatedSection>
+      </section>
 
-      {/* Main Content Grid */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-10 xl:gap-12 relative z-10">
-        {/* Left Column: Timeline */}
-        <div className="xl:col-span-6">
-          <AnimatedSection>
-            <h2 className="font-headline-md text-headline-md text-primary dark:text-primary-fixed mb-8 pb-4 border-b border-outline-variant dark:border-[#2a2d2e] flex items-center gap-3">
-              <span className="material-symbols-outlined text-secondary dark:text-secondary-fixed-dim">history</span>
-              Experience & Education
-            </h2>
-          </AnimatedSection>
+      <Section id="experience">
+        <AnimatedSection>
+          <SectionHeading
+            eyebrow="Experience"
+            title="Work history"
+            action={
+              <Link href="/projects" className="btn-ghost btn-sm -mx-3.5 sm:mx-0 self-start sm:self-auto">
+                See projects
+                <span aria-hidden="true" className="icon text-[18px]">arrow_forward</span>
+              </Link>
+            }
+          />
+        </AnimatedSection>
+        <Timeline items={experience} />
+      </Section>
 
-          <div className="relative ml-4 pl-8 space-y-10 border-l border-outline-variant dark:border-[#2a2d2e]">
-            {timeline.map((item, i) => (
-              <AnimatedSection key={item.title} delay={i * 100}>
-                <div className="relative">
-                  <div className={`absolute -left-[37px] top-1 w-4 h-4 rounded-full border-2 ${item.active
-                      ? "bg-secondary border-secondary/30 shadow-[0_0_10px_rgba(0,230,57,0.3)] animate-pulse-glow"
-                      : "bg-surface dark:bg-[#141617] border-outline-variant dark:border-[#3a3d3e]"
-                    }`}></div>
-                  <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className={`font-label-caps text-label-caps tracking-widest ${item.active ? "text-secondary dark:text-secondary-fixed-dim" : "text-outline dark:text-[#5a5d5e]"
-                      }`}>
-                      {item.period}
+      <Section id="education">
+        <AnimatedSection>
+          <SectionHeading eyebrow="Education" title="Academic background" />
+        </AnimatedSection>
+        <Timeline items={education} />
+      </Section>
+
+      <Section id="skills">
+        <AnimatedSection>
+          <SectionHeading eyebrow="Skills" title="Technical stack" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {techCategories.map((cat) => (
+              <div key={cat.title} data-tilt="6" className="tilt card p-5">
+                <h3 className="lift-sm text-[15px] font-semibold text-ink">{cat.title}</h3>
+                <div className="lift-sm mt-3 flex flex-wrap gap-1.5">
+                  {cat.items.map((item) => (
+                    <span key={item} className="chip">
+                      {item}
                     </span>
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-surface-container border border-outline-variant dark:bg-[#1a1d1e] dark:border-[#2a2d2e] text-on-surface-variant dark:text-[#9a9d9e]">
-                      {item.type}
-                    </span>
-                  </div>
-                  <h3 className="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed">{item.title}</h3>
-                  <p className="font-code-sm text-[12px] text-secondary dark:text-secondary-fixed-dim mt-0.5">{item.org}</p>
-                  <p className="font-body-md text-body-md text-on-surface-variant dark:text-[#9a9d9e] mt-2 leading-relaxed">{item.description}</p>
+                  ))}
                 </div>
-              </AnimatedSection>
+              </div>
             ))}
           </div>
+        </AnimatedSection>
+      </Section>
+
+      <Section id="certifications">
+        <AnimatedSection>
+          <SectionHeading eyebrow="Certifications" title="Courses and credentials" />
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {certifications.map((cert) => {
+              const body = (
+                <>
+                  <span aria-hidden="true" className="icon text-[20px] text-ink-subtle mt-0.5">workspace_premium</span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[15px] font-medium text-ink leading-snug">{cert.title}</p>
+                    <p className="mt-0.5 text-sm text-ink-subtle">{cert.org}</p>
+                  </div>
+                </>
+              );
+              return (
+                <li key={cert.title} data-tilt="5" className="tilt card">
+                  {cert.href ? (
+                    <a
+                      href={cert.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex h-full items-start gap-3 rounded-xl px-5 py-4 hover:bg-panel-2 transition-colors"
+                    >
+                      {body}
+                      <span aria-hidden="true" className="icon text-[18px] text-ink-subtle group-hover:text-accent mt-0.5">
+                        open_in_new
+                      </span>
+                    </a>
+                  ) : (
+                    <div className="flex h-full items-start gap-3 px-5 py-4">{body}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </AnimatedSection>
+      </Section>
+
+      <Section id="achievements">
+        <AnimatedSection>
+          <SectionHeading eyebrow="Achievements" title="Highlights" />
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {achievements.map((a) => (
+              <li key={a.title} data-tilt="8" className="tilt card p-5">
+                <span aria-hidden="true" className="lift icon block w-fit text-[26px] text-accent">{a.icon}</span>
+                <h3 className="lift-sm mt-3 text-[15px] font-semibold text-ink">{a.title}</h3>
+                <p className="lift-sm mt-1 text-sm leading-relaxed text-ink-muted">{a.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </AnimatedSection>
+      </Section>
+
+      <Section id="more">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-14">
+          <AnimatedSection>
+            <SectionHeading eyebrow="Leadership" title="Beyond code" />
+            <ul className="bullets">
+              {activities.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+            <h3 className="mt-10 text-sm font-medium text-ink">Languages</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {languages.map((l) => (
+                <li key={l.name} className="pill">
+                  <span className="text-ink">{l.name}</span>
+                  <span className="text-ink-subtle">{l.level}</span>
+                </li>
+              ))}
+            </ul>
+          </AnimatedSection>
+
+          <AnimatedSection delay={80}>
+            <SectionHeading eyebrow="Profiles" title="Find me online" />
+            <ul data-tilt="3" className="tilt card divide-y divide-line">
+              {socials.map((s) => (
+                <li key={s.key}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-4 px-5 py-4 hover:bg-panel-2 transition-colors"
+                  >
+                    <span className="w-9 h-9 rounded-lg border border-line flex items-center justify-center text-ink-muted group-hover:text-ink">
+                      <SocialIcon name={s.key} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[15px] font-medium text-ink">{s.label}</p>
+                      <p className="text-sm text-ink-subtle truncate">{s.note}</p>
+                    </div>
+                    <span aria-hidden="true" className="icon text-[18px] text-ink-subtle group-hover:text-ink transition-transform group-hover:translate-x-0.5">
+                      arrow_outward
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </AnimatedSection>
         </div>
-
-        {/* Right Column: Tech Stack, Certifications & Achievements */}
-        <div className="xl:col-span-6 flex flex-col gap-12">
-          {/* Tech Stack */}
-          <div>
-            <AnimatedSection>
-              <h2 className="font-headline-md text-headline-md text-primary dark:text-primary-fixed mb-8 pb-4 border-b border-outline-variant dark:border-[#2a2d2e] flex items-center gap-3">
-                <span className="material-symbols-outlined text-secondary dark:text-secondary-fixed-dim">memory</span>
-                Technical Stack
-              </h2>
-            </AnimatedSection>
-
-            <div className="flex flex-col gap-4">
-              {techCategories.map((cat, i) => (
-                <AnimatedSection key={cat.title} delay={i * 100} animation="scale-in">
-                  <div className="glass-card p-5">
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="material-symbols-outlined text-[20px] text-secondary dark:text-secondary-fixed-dim">{cat.icon}</span>
-                      <h3 className="font-headline-sm text-[16px] font-semibold text-primary dark:text-primary-fixed">{cat.title}</h3>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {cat.items.map((item) => (
-                        <span key={item} className="tech-tag">{item}</span>
-                      ))}
-                    </div>
-                  </div>
-                </AnimatedSection>
-              ))}
-            </div>
-          </div>
-
-          {/* Certifications */}
-          <div>
-            <AnimatedSection>
-              <h2 className="font-headline-md text-headline-md text-primary dark:text-primary-fixed mb-8 pb-4 border-b border-outline-variant dark:border-[#2a2d2e] flex items-center gap-3">
-                <span className="material-symbols-outlined text-secondary dark:text-secondary-fixed-dim">workspace_premium</span>
-                Certifications
-              </h2>
-            </AnimatedSection>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {certifications.map((cert, i) => {
-                const CardWrapper = cert.href ? "a" : "div";
-                const extraProps = cert.href ? {
-                  href: cert.href,
-                  target: "_blank",
-                  rel: "noopener noreferrer",
-                  className: "glass-card p-4 flex gap-3 h-full cursor-pointer hover:border-secondary dark:hover:border-secondary-fixed-dim"
-                } : {
-                  className: "glass-card p-4 flex gap-3 h-full"
-                };
-                return (
-                  <AnimatedSection key={cert.title} delay={i * 100}>
-                    <CardWrapper {...extraProps as any}>
-                      <span className="material-symbols-outlined text-[20px] text-secondary dark:text-secondary-fixed-dim flex-shrink-0 mt-0.5">{cert.icon}</span>
-                      <div className="flex-1">
-                        <div className="flex items-start justify-between gap-1">
-                          <h4 className="font-headline-sm text-[14px] font-semibold text-primary dark:text-primary-fixed leading-snug">{cert.title}</h4>
-                          {cert.href && (
-                            <span className="material-symbols-outlined text-[14px] text-on-surface-variant dark:text-[#7a7d7e] flex-shrink-0 mt-0.5">open_in_new</span>
-                          )}
-                        </div>
-                        <p className="font-code-sm text-[11px] text-on-surface-variant dark:text-[#7a7d7e] mt-1">{cert.org}</p>
-                      </div>
-                    </CardWrapper>
-                  </AnimatedSection>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Achievements */}
-          <div>
-            <AnimatedSection>
-              <h2 className="font-headline-md text-headline-md text-primary dark:text-primary-fixed mb-8 pb-4 border-b border-outline-variant dark:border-[#2a2d2e] flex items-center gap-3">
-                <span className="material-symbols-outlined text-secondary dark:text-secondary-fixed-dim">military_tech</span>
-                Achievements
-              </h2>
-            </AnimatedSection>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {achievements.map((ach, i) => (
-                <AnimatedSection key={ach.title} delay={i * 100}>
-                  <div className="glass-card p-4 flex gap-3 h-full">
-                    <span className="material-symbols-outlined text-[20px] text-secondary dark:text-secondary-fixed-dim flex-shrink-0 mt-0.5">{ach.icon}</span>
-                    <div>
-                      <h4 className="font-headline-sm text-[14px] font-semibold text-primary dark:text-primary-fixed leading-snug">{ach.title}</h4>
-                      <p className="font-body-md text-[12px] text-on-surface-variant dark:text-[#9a9d9e] mt-1">{ach.desc}</p>
-                    </div>
-                  </div>
-                </AnimatedSection>
-              ))}
-            </div>
-          </div>
-
-          {/* Leadership & Activities */}
-          <div>
-            <AnimatedSection>
-              <h2 className="font-headline-md text-headline-md text-primary dark:text-primary-fixed mb-8 pb-4 border-b border-outline-variant dark:border-[#2a2d2e] flex items-center gap-3">
-                <span className="material-symbols-outlined text-secondary dark:text-secondary-fixed-dim">groups</span>
-                Leadership & Extracurriculars
-              </h2>
-            </AnimatedSection>
-
-            <div className="glass-card p-5">
-              <ul className="space-y-3">
-                {activities.map((act, i) => (
-                  <AnimatedSection key={i} delay={i * 50}>
-                    <li className="flex gap-3 text-[14px] leading-relaxed text-on-surface-variant dark:text-[#9a9d9e]">
-                      <span className="material-symbols-outlined text-[18px] text-secondary dark:text-secondary-fixed-dim flex-shrink-0 mt-0.5">arrow_right</span>
-                      <span>{act}</span>
-                    </li>
-                  </AnimatedSection>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Languages */}
-          <div>
-            <AnimatedSection>
-              <h2 className="font-headline-md text-headline-md text-primary dark:text-primary-fixed mb-8 pb-4 border-b border-outline-variant dark:border-[#2a2d2e] flex items-center gap-3">
-                <span className="material-symbols-outlined text-secondary dark:text-secondary-fixed-dim">translate</span>
-                Languages
-              </h2>
-            </AnimatedSection>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {languages.map((lang, i) => (
-                <AnimatedSection key={lang.name} delay={i * 100}>
-                  <div className="glass-card p-5 text-center">
-                    <span className="material-symbols-outlined text-[24px] text-secondary dark:text-secondary-fixed-dim mb-2">{lang.icon}</span>
-                    <h4 className="font-headline-sm text-[16px] font-semibold text-primary dark:text-primary-fixed">{lang.name}</h4>
-                    <p className="font-code-sm text-[11px] text-on-surface-variant dark:text-[#7a7d7e] mt-1">{lang.level}</p>
-                  </div>
-                </AnimatedSection>
-              ))}
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
+      </Section>
+    </>
   );
 }

@@ -64,10 +64,13 @@ export default function CursorFollower() {
     };
   }, []);
 
+  // Start off-screen so the dot doesn't sit in the corner before the mouse moves.
+  const offscreen = { transform: "translate3d(-100px, -100px, 0)" };
+
   return (
     <div className="cursor-follower" aria-hidden="true">
-      <div className="cursor-follower-ring" ref={ringRef} />
-      <div className="cursor-follower-dot" ref={dotRef} />
+      <div className="cursor-follower-ring" ref={ringRef} style={offscreen} />
+      <div className="cursor-follower-dot" ref={dotRef} style={offscreen} />
     </div>
   );
 }

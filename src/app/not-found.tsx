@@ -2,20 +2,20 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center px-5 text-center">
-      <div className="font-display-lg text-[120px] md:text-[180px] font-bold text-primary/10 dark:text-primary-fixed/10 leading-none select-none">
-        404
-      </div>
-      <h1 className="font-headline-md text-headline-md text-primary dark:text-primary-fixed -mt-8 md:-mt-12 mb-4">
-        Page Not Found
-      </h1>
-      <p className="font-body-lg text-body-lg text-on-surface-variant dark:text-[#9a9d9e] max-w-md mb-8">
-        The system could not locate the requested resource. It may have been moved or archived.
+    <div className="page min-h-[70vh] flex flex-col items-start justify-center py-24">
+      <p className="eyebrow">404</p>
+      <h1 className="text-3d-sm mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-ink">Page not found</h1>
+      <p className="mt-4 max-w-md text-lg text-ink-muted">
+        The page you&apos;re looking for doesn&apos;t exist or has moved.
       </p>
-      <Link href="/" className="btn-primary inline-flex items-center gap-2">
-        <span className="material-symbols-outlined text-[18px]">home</span>
-        Return Home
-      </Link>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link href="/" className="btn-primary">
+          Back to home
+        </Link>
+        <Link href="/projects" className="btn-secondary">
+          View projects
+        </Link>
+      </div>
     </div>
   );
 }

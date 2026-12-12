@@ -1,147 +1,108 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
-import { useState, useEffect } from "react";
+import SocialIcon from "./SocialIcon";
+import { isNavActive, navLinks, site, socials } from "@/lib/site";
 
-const navLinks = [
-  { href: "/", label: "Home", icon: "home" },
-  { href: "/projects", label: "Projects", icon: "rocket_launch" },
-  { href: "/about", label: "About", icon: "person" },
-  { href: "/#contact", label: "Contact", icon: "mail" },
-];
-
+// Shown below the lg breakpoint; the sidebar takes over on desktop.
 export default function TopNavBar() {
   const pathname = usePathname();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
+    setOpen(false);
   }, [pathname]);
 
-  // Prevent body scroll when menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [mobileMenuOpen]);
+  }, [open]);
 
   return (
     <>
-      <header
-        className={`fixed top-0 w-full lg:w-[calc(100%-16rem)] z-50 nav-glass flex justify-between items-center h-16 px-5 md:px-8 transition-all duration-300 ${
-          scrolled ? "shadow-sm" : ""
-        }`}
-      >
-        {/* Logo / Brand */}
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-primary dark:bg-primary-fixed flex items-center justify-center lg:hidden">
-            <span className="text-on-primary dark:text-primary-container font-bold text-[14px]">
-              AG
-            </span>
+      <header className="lg:hidden fixed top-0 inset-x-0 z-50 h-16 border-b border-line bg-canvas/85 backdrop-blur-md">
+        <div className="h-full px-5 sm:px-8 flex items-center justify-between gap-3 sm:gap-4">
+          <Link href="/" className="flex items-center gap-2.5 min-w-0">
+            <div className="relative w-8 h-8 rounded-full overflow-hidden ring-1 ring-line shrink-0">
+              <Image src={site.photo} alt="" fill sizes="32px" className="object-cover object-top" />
+            </div>
+            <span className="text-[14px] sm:text-[15px] font-bold tracking-[-0.02em] text-ink truncate">{site.name}</span>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+            {navLinks.map((link) => {
+              const active = isNavActive(pathname, link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`px-3 py-1.5 rounded-md text-sm transition-colors ${
+                    active ? "text-ink bg-panel-2 font-medium" : "text-ink-muted hover:text-ink"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <ThemeToggle />
+            <a
+              href={site.resume}
+              download={site.resumeFileName}
+              className="btn-secondary btn-sm px-3 sm:px-3.5"
+            >
+              <span aria-hidden="true" className="icon text-[16px]">download</span>
+              <span className="max-[379px]:sr-only">Résumé</span>
+            </a>
+            <button
+              onClick={() => setOpen((v) => !v)}
+              className="md:hidden w-9 h-9 rounded-lg flex items-center justify-center text-ink hover:bg-panel-2 transition-colors"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+            >
+              <span aria-hidden="true" className="icon text-[22px]">{open ? "close" : "menu"}</span>
+            </button>
           </div>
-          <span className="font-label-caps text-label-caps tracking-widest text-primary dark:text-primary-fixed hidden sm:inline">
-            ABHAY_GARODI
-          </span>
-        </div>
-
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex gap-1">
-          {navLinks.map((link) => {
-            const isActive = link.href.includes("#")
-              ? false
-              : pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`px-4 py-2 rounded-lg text-[15px] font-medium transition-all duration-200 ${
-                  isActive
-                    ? "text-primary dark:text-primary-fixed bg-primary/5 dark:bg-primary-fixed/10"
-                    : "text-on-surface-variant dark:text-[#9a9d9e] hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container-low dark:hover:bg-[#1a1d1e]"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Right side actions */}
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <a
-            href="/resume.pdf"
-            download="Abhay Garodi - Resume.pdf"
-            className="hidden sm:inline-flex items-center gap-2 text-[14px] font-medium text-primary dark:text-primary-fixed border border-outline-variant dark:border-[#3a3d3e] px-4 py-1.5 rounded-lg hover:bg-surface-container-low dark:hover:bg-[#1a1d1e] transition-all duration-200"
-          >
-            <span className="material-symbols-outlined text-[16px]">
-              download
-            </span>
-            Resume
-          </a>
-
-          {/* Mobile Hamburger */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden w-10 h-10 rounded-lg flex items-center justify-center hover:bg-surface-container-low dark:hover:bg-[#1a1d1e] transition-colors"
-            aria-label="Toggle mobile menu"
-            id="mobile-menu-toggle"
-          >
-            <span className="material-symbols-outlined text-primary dark:text-primary-fixed">
-              {mobileMenuOpen ? "close" : "menu"}
-            </span>
-          </button>
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
-      {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-40 md:hidden"
-          onClick={() => setMobileMenuOpen(false)}
-        />
-      )}
-
-      {/* Mobile Menu Drawer */}
+      {/* Mobile menu */}
       <div
-        className={`fixed top-16 right-0 w-72 h-[calc(100vh-4rem)] bg-surface dark:bg-[#111314] border-l border-outline-variant dark:border-[#2a2d2e] z-40 md:hidden transform transition-transform duration-300 ease-out flex flex-col ${
-          mobileMenuOpen ? "translate-x-0" : "translate-x-full"
+        className={`md:hidden fixed inset-0 z-40 bg-black/40 transition-opacity duration-200 ${
+          open ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={() => setOpen(false)}
+        aria-hidden="true"
+      />
+      <div
+        id="mobile-menu"
+        className={`md:hidden fixed top-16 inset-x-0 z-40 border-b border-line bg-canvas transition-all duration-200 ${
+          open ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
         }`}
       >
-        <nav className="flex flex-col p-4 gap-1 flex-1">
+        <nav className="px-5 py-3 flex flex-col" aria-label="Mobile navigation">
           {navLinks.map((link) => {
-            const isActive = link.href.includes("#")
-              ? false
-              : pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+            const active = isNavActive(pathname, link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 py-3 px-4 rounded-xl transition-all duration-200 ${
-                  isActive
-                    ? "bg-primary/5 dark:bg-primary-fixed/10 text-primary dark:text-primary-fixed font-semibold"
-                    : "text-on-surface-variant dark:text-[#9a9d9e] hover:bg-surface-container dark:hover:bg-[#1a1d1e]"
+                onClick={() => setOpen(false)}
+                className={`flex items-center gap-3 h-12 px-2 rounded-lg text-[16px] ${
+                  active ? "text-ink font-medium" : "text-ink-muted"
                 }`}
               >
-                <span className={`material-symbols-outlined text-[20px] ${isActive ? "icon-fill" : ""}`}>
+                <span aria-hidden="true" className={`icon text-[20px] ${active ? "icon-fill text-accent" : ""}`}>
                   {link.icon}
                 </span>
                 {link.label}
@@ -149,24 +110,29 @@ export default function TopNavBar() {
             );
           })}
         </nav>
-
-        <div className="p-4 border-t border-outline-variant dark:border-[#2a2d2e] space-y-3">
-          <a
-            href="/resume.pdf"
-            className="flex items-center justify-center gap-2 btn-secondary w-full"
-          >
-            <span className="material-symbols-outlined text-[18px]">
-              download
-            </span>
-            Download Resume
-          </a>
-          <a
-            href="mailto:abhaygarodi@gmail.com"
-            className="flex items-center justify-center gap-2 btn-primary w-full"
-          >
-            <span className="material-symbols-outlined text-[18px]">mail</span>
-            Get In Touch
-          </a>
+        <div className="px-5 pb-5 pt-2 border-t border-line flex flex-col gap-3">
+          <div className="grid grid-cols-2 gap-3 pt-3">
+            <a href={site.resume} download={site.resumeFileName} className="btn-secondary">
+              Résumé
+            </a>
+            <a href={`mailto:${site.email}`} className="btn-primary">
+              Get in touch
+            </a>
+          </div>
+          <div className="flex items-center justify-center gap-2">
+            {socials.slice(0, 4).map((s) => (
+              <a
+                key={s.key}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="w-10 h-10 rounded-lg flex items-center justify-center text-ink-subtle hover:text-ink"
+              >
+                <SocialIcon name={s.key} />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </>

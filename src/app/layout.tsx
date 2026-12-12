@@ -6,17 +6,28 @@ import SideNavBar from "@/components/SideNavBar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import CursorFollower from "@/components/CursorFollower";
+import Scene3D from "@/components/Scene3D";
+import TiltManager from "@/components/TiltManager";
+import { Analytics } from "@vercel/analytics/next";
+import { defaultDescription, defaultTitle } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Abhay Garodi — Software Developer | Java | Spring Boot | Python | FastAPI | React Native | Full Stack Developer",
-  description:
-    "Software Developer with experience in Java, Spring Boot, Python, FastAPI, React Native, Next.js, REST APIs, PostgreSQL, Git, Docker, and Kubernetes. Skilled in backend development, API integration, debugging, performance optimization, authentication, and enterprise application development.",
+  metadataBase: new URL(site.url),
+  title: defaultTitle,
+  description: defaultDescription,
   keywords: [
     "Abhay Garodi",
-    "Software Developer",
-    "Full Stack Developer",
+    "Software Engineer",
+    "Backend Developer",
+    "SaaS Developer",
     "Java",
     "Spring Boot",
+    "Go",
+    "Golang",
+    "Microservices",
+    "AWS",
+    "Redis",
     "Python",
     "FastAPI",
     "React Native",
@@ -26,12 +37,20 @@ export const metadata: Metadata = {
     "Ravulapati TecHub",
     "Portfolio",
   ],
-  authors: [{ name: "Abhay Garodi" }],
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  // Defaults for pages without their own; each page sets its own via pageMeta()
   openGraph: {
-    title: "Abhay Garodi — Software Developer | Full Stack Engineer",
-    description:
-      "Software Developer with experience in Java, Spring Boot, Python, FastAPI, React Native, Next.js, REST APIs, PostgreSQL, Git, Docker, and Kubernetes.",
     type: "website",
+    siteName: site.name,
+    locale: "en_IN",
+    title: defaultTitle,
+    description: defaultDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
   },
 };
 
@@ -45,8 +64,9 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Montserrat for all text (variable weights), JetBrains Mono for code blocks only */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap"
           rel="stylesheet"
         />
         <link
@@ -54,26 +74,30 @@ export default function RootLayout({
           rel="stylesheet"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#0b0a09" />
       </head>
       <body>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
           enableSystem={false}
-          disableTransitionOnChange={false}
+          disableTransitionOnChange
         >
-          <div className="flex overflow-x-hidden">
-            <SideNavBar />
-            <main className="w-full lg:ml-64 min-h-screen flex flex-col relative">
-              <TopNavBar />
-              <div className="flex-1">{children}</div>
-              <Footer />
-            </main>
+          {/* 3D space behind every page */}
+          <Scene3D />
+          <TiltManager />
+          {/* Desktop: fixed sidebar. Mobile/tablet: fixed top bar. */}
+          <SideNavBar />
+          <TopNavBar />
+          <div className="relative z-[1] lg:pl-64 min-h-screen flex flex-col overflow-x-clip">
+            <main className="flex-1 pt-16 lg:pt-0">{children}</main>
+            <Footer />
           </div>
           <ScrollToTop />
           <CursorFollower />
         </ThemeProvider>
+        {/* Page-view analytics; switch on Web Analytics in the Vercel dashboard */}
+        <Analytics />
       </body>
     </html>
   );
