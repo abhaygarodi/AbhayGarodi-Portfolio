@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "Projects — Abhay Garodi",
-  description: "Enterprise platforms, AI tools, full-stack web apps and mobile apps built by Abhay Garodi.",
+  description: "Enterprise platforms, AI tools, full-stack web apps, mobile apps and a browser game built by Abhay Garodi.",
   path: "/projects",
 });
 
@@ -24,7 +24,7 @@ export default function ProjectsPage() {
             <Split3D text="Things I've built" />
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-ink-muted">
-            Enterprise platforms, AI tools, full-stack web apps and mobile apps, from work and from my own time.
+            Enterprise platforms, AI tools, full-stack web apps, mobile apps and a browser game, from work and from my own time.
           </p>
           <p className="mt-4 text-sm text-ink-subtle">
             {projects.length} projects · {live} live

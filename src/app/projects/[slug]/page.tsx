@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AnimatedSection from "@/components/AnimatedSection";
@@ -131,6 +132,21 @@ export default function ProjectCaseStudy({ params }: { params: { slug: string } 
           </div>
         </header>
       </AnimatedSection>
+
+      {project.image && (
+        <AnimatedSection>
+          <figure className="card mt-12 overflow-hidden">
+            <Image
+              src={project.image.src}
+              alt={project.image.alt}
+              width={project.image.width}
+              height={project.image.height}
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              className="block h-auto w-full"
+            />
+          </figure>
+        </AnimatedSection>
+      )}
 
       {caseStudy && (
         <>
